@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《公安信息化应用基础》前测学情分析问卷</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 问卷头部 -->
+        <header class="header">
+            <h1><i class="fas fa-clipboard-check"></i> 《公安信息化应用基础》课程前测学情分析</h1>
+            <p class="subtitle">为了提供更好的教学体验，请如实填写以下信息。所有数据仅用于教学分析。</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+                <div class="progress-text" id="progressText">第1部分/共5部分</div>
+            </div>
+        </header>
+
+        <form id="questionnaireForm">
+            <!-- 第一部分：基本信息 -->
+            <section class="section active" id="section1">
+                <h2><i class="fas fa-user"></i> 第一部分：基本信息</h2>
+                <div class="form-group">
+                    <label for="studentId"><i class="fas fa-id-card"></i> 学号 *</label>
+                    <input type="text" id="studentId" name="studentId" required pattern="\d{10,12}" placeholder="请输入10-12位学号">
+                    <small class="hint">格式：10-12位数字</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-signature"></i> 姓名</label>
+                    <input type="text" id="name" name="name" placeholder="请输入真实姓名">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-venus-mars"></i> 性别</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="male" required>
+                            <span class="radio-custom"></span>
+                            男
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="female">
+                            <span class="radio-custom"></span>
+                            女
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-laptop-code"></i> 个人拥有的电子设备（可多选）</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="devices" value="laptop">
+                            <span class="checkbox-custom"></span>
+                            笔记本电脑
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="devices" value="desktop">
+                            <span class="checkbox-custom"></span>
+                            台式电脑
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="devices" value="tablet">
+                            <span class="checkbox-custom"></span>
+                            平板电脑
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="devices" value="smartphone">
+                            <span class="checkbox-custom"></span>
+                            智能手机
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-next" onclick="nextSection()">下一步 <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 第二部分：计算机硬件知识（具体化问题） -->
+            <section class="section" id="section2">
+                <h2><i class="fas fa-microchip"></i> 第二部分：计算机硬件知识评估</h2>
+                <p class="section-description">请根据您的实际了解程度回答以下问题：</p>
+                
+                <!-- 问题1：CPU认知 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number">1</span>
+                        <h3>CPU（中央处理器）相关知识</h3>
+                    </div>
+                    <div class="question-content">
+                        <div class="form-group">
+                            <label>您是否知道CPU的主频和核心数分别影响计算机的什么性能？</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="cpu_knowledge" value="1">
+                                    <span class="radio-custom"></span>
+                                    完全不了解
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="cpu_knowledge" value="2">
+                                    <span class="radio-custom"></span>
+                                    听说过但不理解
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="cpu_knowledge" value="3">
+                                    <span class="radio-custom"></span>
+                                    了解基本概念
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="cpu_knowledge" value="4">
+                                    <span class="radio-custom"></span>
+                                    能解释二者区别
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="cpu_knowledge" value="5">
+                                    <span class="radio-custom"></span>
+                                    能指导他人选择CPU
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>以下哪些是CPU的主要功能？（可多选）</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="cpu_functions" value="calculation">
+                                    <span class="checkbox-custom"></span>
+                                    执行算术运算
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="cpu_functions" value="control">
+                                    <span class="checkbox-custom"></span>
+                                    控制其他硬件
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="cpu_functions" value="storage">
+                                    <span class="checkbox-custom"></span>
+                                    长期存储数据
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="cpu_functions" value="display">
+                                    <span class="checkbox-custom"></span>
+                                    显示图像
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="cpu_functions" value="network">
+                                    <span class="checkbox-custom"></span>
+                                    连接网络
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 问题2：内存认知 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number">2</span>
+                        <h3>内存（RAM）相关知识</h3>
+                    </div>
+                    <div class="question-content">
+                        <div class="form-group">
+                            <label>当计算机提示"内存不足"时，通常意味着什么？</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="ram_understanding" value="1">
+                                    <span class="radio-custom"></span>
+                                    硬盘空间不够
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="ram_understanding" value="2">
+                                    <span class="radio-custom"></span>
+                                    CPU处理能力不足
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="ram_understanding" value="3">
+                                    <span class="radio-custom"></span>
+                                    临时存储空间不够
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="ram_understanding" value="4">
+                                    <span class="radio-custom"></span>
+                                    需要关闭一些程序
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="ram_understanding" value="5">
+                                    <span class="radio-custom"></span>
+                                    需要增加内存条
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 问题3：硬盘认知 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number">3</span>
+                        <h3>硬盘相关知识</h3>
+                    </div>
+                    <div class="question-content">
+                        <div class="form-group">
+                            <label>SSD（固态硬盘）和HDD（机械硬盘）的主要区别是什么？</label>
+                            <div class="radio-group vertical">
+                                <label class="radio-label">
+                                    <input type="radio" name="hdd_ssd_diff" value="1">
+                                    <span class="radio-custom"></span>
+                                    不知道二者区别
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="hdd_ssd_diff" value="2">
+                                    <span class="radio-custom"></span>
+                                    知道SSD更快但不知道原因
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="hdd_ssd_diff" value="3">
+                                    <span class="radio-custom"></span>
+                                    知道SSD没有机械部件
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="hdd_ssd_diff" value="4">
+                                    <span class="radio-custom"></span>
+                                    能解释二者的工作原理差异
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="hdd_ssd_diff" value="5">
+                                    <span class="radio-custom"></span>
+                                    能为不同应用场景推荐合适的硬盘
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> 上一步</button>
+                    <button type="button" class="btn btn-next" onclick="nextSection()">下一步 <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 第三部分：公安信息化认知 -->
+            <section class="section" id="section3">
+                <h2><i class="fas fa-shield-alt"></i> 第三部分：公安信息化认知</h2>
+                
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number">4</span>
+                        <h3>公安信息化系统了解程度</h3>
+                    </div>
+                    <div class="question-content">
+                        <div class="form-group">
+                            <label>您听说过以下哪些公安信息化系统？（可多选）</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="police_systems" value="pgis">
+                                    <span class="checkbox-custom"></span>
+                                    PGIS（警务地理信息系统）
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="police_systems" value="population">
+                                    <span class="checkbox-custom"></span>
+                                    人口信息管理系统
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="police_systems" value="case">
+                                    <span class="checkbox-custom"></span>
+                                    案件管理系统
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="police_systems" value="video">
+                                    <span class="checkbox-custom"></span>
+                                    视频监控系统
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="police_systems" value="none">
+                                    <span class="checkbox-custom"></span>
+                                    都没听说过
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number">5</span>
+                        <h3>公安网络安全规范认知</h3>
+                    </div>
+                    <div class="question-content">
+                        <div class="form-group">
+                            <label>您是否了解公安网络"一机两用"的禁止规定？</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="one_computer_two_use" value="1">
+                                    <span class="radio-custom"></span>
+                                    完全没听说过
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="one_computer_two_use" value="2">
+                                    <span class="radio-custom"></span>
+                                    听说过但不清楚具体内容
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="one_computer_two_use" value="3">
+                                    <span class="radio-custom"></span>
+                                    知道基本规定
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="one_computer_two_use" value="4">
+                                    <span class="radio-custom"></span>
+                                    了解违规的后果
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="one_computer_two_use" value="5">
+                                    <span class="radio-custom"></span>
+                                    能向他人解释规定的重要性
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> 上一步</button>
+                    <button type="button" class="btn btn-next" onclick="nextSection()">下一步 <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 第四部分：办公软件技能 -->
+            <section class="section" id="section4">
+                <h2><i class="fas fa-file-word"></i> 第四部分：办公软件技能评估</h2>
+                
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number">6</span>
+                        <h3>Word文档处理能力</h3>
+                    </div>
+                    <div class="question-content">
+                        <div class="form-group">
+                            <label>您能熟练完成以下哪些Word操作？（可多选）</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="word_skills" value="format">
+                                    <span class="checkbox-custom"></span>
+                                    设置页眉页脚和页码
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="word_skills" value="style">
+                                    <span class="checkbox-custom"></span>
+                                    使用样式统一文档格式
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="word_skills" value="table">
+                                    <span class="checkbox-custom"></span>
+                                    制作和格式化表格
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="word_skills" value="toc">
+                                    <span class="checkbox-custom"></span>
+                                    自动生成目录
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="word_skills" value="review">
+                                    <span class="checkbox-custom"></span>
+                                    使用修订和批注功能
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number">7</span>
+                        <h3>PPT演示文稿能力</h3>
+                    </div>
+                    <div class="question-content">
+                        <div class="form-group">
+                            <label>制作一个专业的案情汇报PPT，您能做到什么程度？</label>
+                            <div class="radio-group vertical">
+                                <label class="radio-label">
+                                    <input type="radio" name="ppt_ability" value="1">
+                                    <span class="radio-custom"></span>
+                                    只能添加简单的文字和图片
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="ppt_ability" value="2">
+                                    <span class="radio-custom"></span>
+                                    会使用模板和基础动画
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="ppt_ability" value="3">
+                                    <span class="radio-custom"></span>
+                                    能制作结构清晰的汇报演示
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="ppt_ability" value="4">
+                                    <span class="radio-custom"></span>
+                                    能嵌入视频、图表等多媒体
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="ppt_ability" value="5">
+                                    <span class="radio-custom"></span>
+                                    能制作符合公安规范的标准化汇报
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> 上一步</button>
+                    <button type="button" class="btn btn-next" onclick="nextSection()">下一步 <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 第五部分：综合与期望 -->
+            <section class="section" id="section5">
+                <h2><i class="fas fa-graduation-cap"></i> 第五部分：学习期望与建议</h2>
+                
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number">8</span>
+                        <h3>课程期望与学习偏好</h3>
+                    </div>
+                    <div class="question-content">
+                        <div class="form-group">
+                            <label>您希望通过本课程最想获得哪方面的能力？</label>
+                            <div class="rank-list">
+                                <div class="rank-item">
+                                    <span class="rank-label">最重要</span>
+                                    <select name="expectation_rank1" class="rank-select">
+                                        <option value="">请选择</option>
+                                        <option value="hardware">计算机硬件组装与维护</option>
+                                        <option value="software">办公软件高级应用</option>
+                                        <option value="forensics">电子数据取证技术</option>
+                                        <option value="network">公安网络应用</option>
+                                        <option value="security">信息安全防护</option>
+                                        <option value="report">案件报告撰写</option>
+                                    </select>
+                                </div>
+                                <div class="rank-item">
+                                    <span class="rank-label">第二重要</span>
+                                    <select name="expectation_rank2" class="rank-select">
+                                        <option value="">请选择</option>
+                                        <option value="hardware">计算机硬件组装与维护</option>
+                                        <option value="software">办公软件高级应用</option>
+                                        <option value="forensics">电子数据取证技术</option>
+                                        <option value="network">公安网络应用</option>
+                                        <option value="security">信息安全防护</option>
+                                        <option value="report">案件报告撰写</option>
+                                    </select>
+                                </div>
+                                <div class="rank-item">
+                                    <span class="rank-label">第三重要</span>
+                                    <select name="expectation_rank3" class="rank-select">
+                                        <option value="">请选择</option>
+                                        <option value="hardware">计算机硬件组装与维护</option>
+                                        <option value="software">办公软件高级应用</option>
+                                        <option value="forensics">电子数据取证技术</option>
+                                        <option value="network">公安网络应用</option>
+                                        <option value="security">信息安全防护</option>
+                                        <option value="report">案件报告撰写</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>您希望课程采用什么样的教学方式？</label>
+                            <div class="slider-container">
+                                <div class="slider-labels">
+                                    <span>纯理论讲授</span>
+                                    <span>理论与实操平衡</span>
+                                    <span>纯实验操作</span>
+                                </div>
+                                <input type="range" id="teaching_preference" name="teaching_preference" min="1" max="10" value="5" class="slider">
+                                <div class="slider-ticks">
+                                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                                    <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="suggestions">您对本课程还有什么建议或特别想学习的内容？</label>
+                            <textarea id="suggestions" name="suggestions" rows="4" placeholder="请写下您的建议..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> 上一步</button>
+                    <button type="button" class="btn btn-submit" onclick="submitForm()">提交问卷 <i class="fas fa-paper-plane"></i></button>
+                </div>
+            </section>
+
+            <!-- 提交成功页面 -->
+            <section class="section" id="section6" style="display: none;">
+                <div class="success-message">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>问卷提交成功！</h2>
+                    <p>感谢您花费时间完成这份问卷。您的反馈将帮助老师更好地设计课程内容。</p>
+                    <p><strong>提交时间：</strong> <span id="submissionTime"></span></p>
+                    <p><strong>您的学号：</strong> <span id="submissionId"></span></p>
+                    <div class="success-actions">
+                        <button type="button" class="btn btn-dashboard" onclick="goToDashboard()">查看分析仪表板</button>
+                        <button type="button" class="btn btn-print" onclick="window.print()">打印确认页</button>
+                    </div>
+                </div>
+            </section>
+        </form>
+        
+        <footer class="footer">
+            <p>© 2025 公安信息化应用基础课程组 | 数据安全承诺：所有数据仅用于教学分析，严格保密</p>
+            <p class="admin-link"><a href="dashboard.html" target="_blank"><i class="fas fa-chart-line"></i> 教师分析入口</a></p>
+        </footer>
+    </div>
+
+    <script src="js/questionnaire.js"></script>
+</body>
+</html>
